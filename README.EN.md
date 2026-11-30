@@ -68,7 +68,7 @@ Measurement conditions and numbers: [start-up performance](docs/home-lab/startup
 - **White backgrounds removed automatically** in a background thread (Web Worker). Photos and avatars are left alone.
 - **A four-step fallback**: the saved image through the Worker proxy → the site's root favicon → a bundled brand icon or an anonymous direct load → a theme-coloured glyph for the kind of site (monitoring, speed test, server, shop, academic…). Previously the last step was an initial or nothing.
 - **No more sign-in pop-ups from other sites**: cross-origin icons load anonymously, so a protected favicon cannot trigger the browser's HTTP authentication prompt.
-- **Fast reads**: the Worker merges concurrent requests for the same icon and caches results in KV, and the browser caches them too.
+- **Fast reads**: the Worker merges concurrent requests for the same icon and caches results in KV for 3 days and in the browser for 1 day; failures and reads slower than 1 second are written to the Worker logs.
 - **Built-in icon library**: more than 2,200 icons (387 in colour), searchable by category and by Chinese or English keyword.
 
 See [icon transparency and sharpness](docs/home-lab/icon-transparency.md) · [icon loading and authentication](docs/home-lab/icon-auth.md) (Chinese).
