@@ -1,0 +1,82 @@
+// Curated built-in icons: one consistent OpenMoji colour set (black outline, flat fill).
+// [emoji, Chinese name, extra search words]. `common` lists the default picker view.
+// Regenerate assets with scripts/sync-openmoji-icons.mjs after editing.
+export const categories = [
+  { id: 'common', label: '常用' }, { id: 'all', label: '全部' },
+  { id: 'infra', label: '服务器与网络' }, { id: 'dev', label: '开发与工具' },
+  { id: 'media', label: '影音娱乐' }, { id: 'work', label: '学习办公' },
+  { id: 'life', label: '生活' }, { id: 'brand', label: '品牌' },
+];
+
+export const common = ['🔗', '🌐', '🖥️', '☁️', '📊', '🛡️', '🔑', '🛠️', '⚙️', '💻', '🤖', '📚', '📝', '📁', '✉️', '📅', '🎬', '🎵', '🎮', '📷', '🏠', '🛒', '⭐', '🚀'];
+
+export const selection = {
+  infra: [
+    ['🌐', '网站 网络', 'web website network internet'], ['🔗', '链接', 'link url'], ['🖥️', '服务器 主机', 'server host desktop monitor'],
+    ['☁️', '云 VPS', 'cloud vps'], ['📡', '网络 信号', 'network antenna signal'], ['🛰️', '卫星', 'satellite starlink'],
+    ['📶', '信号 Wi-Fi', 'wifi signal bars'], ['🕸️', '网络 爬虫', 'web crawler mesh'], ['📱', '手机', 'phone mobile device'],
+    ['🖨️', '打印机', 'printer print'], ['💾', '存储 备份', 'storage backup save'], ['💽', '硬盘', 'disk drive hdd'],
+    ['💿', '光盘 镜像', 'disc iso image'], ['🗄️', 'NAS 文件柜', 'nas storage cabinet archive'], ['🗃️', '数据库', 'database records'],
+    ['📦', '软件包 容器', 'package container app'], ['🐳', 'Docker 容器', 'docker container whale'], ['🧲', '下载 磁力', 'download torrent magnet bt'],
+    ['🔌', '电源', 'power plug'], ['🔋', '电池 UPS', 'battery ups power'], ['📊', '监控 统计', 'monitor stats dashboard chart'],
+    ['📈', '趋势 流量', 'traffic trend chart growth'], ['⏱️', '测速 延迟', 'speed test latency ping'], ['🚀', '启动 加速', 'rocket launch boost deploy'],
+    ['🛡️', '安全 防护', 'security shield protect'], ['🧱', '防火墙', 'firewall brick wall'], ['🔒', '锁 加密', 'lock secure encrypt'],
+    ['🔐', '认证', 'auth login lock key'], ['🔑', '密钥 密码', 'key password secret'], ['🗝️', '钥匙', 'key vault'],
+    ['🪪', '身份 证件', 'identity id card sso'], ['🚨', '告警', 'alert alarm alertmanager'], ['⚠️', '警告', 'warning caution'],
+  ],
+  dev: [
+    ['💻', '开发 电脑', 'code dev laptop computer'], ['🧑‍💻', '程序员', 'developer coder programmer'], ['⌨️', '键盘 终端', 'keyboard terminal shell'],
+    ['🖱️', '鼠标', 'mouse'], ['🛠️', '工具', 'tools hammer wrench'], ['🔧', '扳手 维护', 'wrench maintenance fix'],
+    ['🔨', '锤子 构建', 'hammer build'], ['🪛', '螺丝刀', 'screwdriver'], ['🧰', '工具箱', 'toolbox kit'],
+    ['⚙️', '设置', 'settings gear config'],
+    ['🏗️', '构建 部署', 'build deploy ci construction'], ['🧪', '测试 实验', 'test lab experiment'], ['🐛', '调试 Bug', 'bug debug issue'],
+    ['🧩', '插件 扩展', 'plugin extension puzzle'], ['🔍', '搜索', 'search find'], ['🔎', '查找 检查', 'search inspect lookup'],
+    ['🤖', 'AI 机器人', 'ai robot bot automation llm gpt'], ['🧠', 'AI 知识', 'ai brain knowledge'], ['✨', 'AI 智能', 'ai magic sparkles'],
+    ['🪄', '自动化', 'automation magic wand'], ['💡', '想法 灯', 'idea light bulb smart home'], ['🧮', '计算', 'calculate abacus math'],
+    ['📐', '设计 测量', 'design ruler measure'], ['✏️', '编辑', 'edit pencil write'], ['🖊️', '笔', 'pen sign'],
+  ],
+  media: [
+    ['🎬', '影视 媒体', 'media movie video emby jellyfin plex'], ['🎥', '摄像', 'camera video record'], ['📺', '电视 直播', 'tv iptv live'], ['🎞️', '胶片', 'film frames'], ['🍿', '电影', 'movie popcorn cinema'],
+    ['🎵', '音乐', 'music song note'], ['🎶', '歌曲', 'music songs notes'], ['🎧', '耳机 播客', 'headphone podcast audio'],
+    ['🎤', '麦克风 K歌', 'microphone karaoke'], ['🎙️', '播客 录音', 'podcast studio microphone record'], ['📻', '收音机 电台', 'radio station'],
+    ['🔊', '音响', 'speaker sound volume'], ['🎸', '吉他', 'guitar'], ['🎹', '钢琴', 'piano keyboard'],
+    ['🎮', '游戏', 'game gaming controller'], ['🕹️', '摇杆 街机', 'joystick arcade retro'], ['👾', '游戏 像素', 'game pixel alien'],
+    ['🎲', '骰子 桌游', 'dice board game'], ['♟️', '棋', 'chess'], ['📷', '相机 照片', 'camera photo'],
+    ['📸', '拍照', 'photo flash camera'], ['🖼️', '相册 图片', 'gallery photos picture immich'], ['🎨', '设计 主题', 'design art theme palette'],
+    ['🎭', '演出', 'theater arts'], ['🎟️', '门票', 'ticket'],
+  ],
+  work: [
+    ['📚', '阅读 书库', 'reading books library'], ['📖', '书 文档', 'book docs read'], ['📕', '手册', 'manual book'],
+    ['📓', '笔记本', 'notebook'], ['📝', '笔记', 'notes memo write'], ['📄', '文档', 'document page file'],
+    ['📑', '标签页', 'tabs bookmarks'], ['🔖', '书签', 'bookmark'], ['📁', '文件夹', 'folder files'],
+    ['📂', '打开文件夹', 'open folder files'], ['🗂️', '分类', 'index dividers organize'], ['📋', '剪贴板 任务', 'clipboard tasks list'],
+    ['✅', '待办 完成', 'todo done check task'], ['📌', '置顶', 'pin pushpin'], ['📎', '附件', 'attachment paperclip'],
+    ['✉️', '邮件', 'mail email envelope'], ['📧', '电子邮件', 'email mail'], ['📮', '邮筒', 'postbox mail'],
+    ['🔔', '通知', 'notification bell'], ['📅', '日历', 'calendar date'], ['🗓️', '日程', 'schedule calendar planner'],
+    ['⏰', '闹钟 提醒', 'alarm reminder clock'], ['⌛', '计时', 'timer hourglass'], ['💼', '工作', 'work briefcase business'],
+    ['🏢', '公司 办公', 'office company building'], ['🎓', '学术 学习', 'study academic graduation scholar'], ['🏫', '学校', 'school education'],
+    ['🏛️', '大学 政务', 'university government institution'], ['🔬', '科研', 'research science microscope'], ['📰', '新闻 资讯', 'news newspaper'],
+    ['💬', '聊天 社区', 'chat forum community message'], ['👥', '用户 团队', 'users team group'], ['👤', '账户', 'account user profile'],
+    ['☎️', '电话', 'phone telephone'], ['💰', '财务', 'finance money'], ['💳', '支付 银行卡', 'payment card bank'],
+    ['🪙', '币', 'coin crypto'], ['🏦', '银行', 'bank'], ['🧾', '账单 发票', 'bill receipt invoice'],
+    ['⚖️', '法律', 'law legal'], ['🗑️', '回收站', 'trash bin delete'],
+  ],
+  life: [
+    ['🏠', '家 首页', 'home house'], ['🏡', '家庭 智能家居', 'home garden smart home assistant'], ['🛋️', '客厅', 'living room couch'],
+    ['🛏️', '卧室', 'bedroom bed sleep'], ['🌡️', '温度', 'temperature thermometer'],
+    ['🌤️', '天气', 'weather'], ['☀️', '晴天', 'sun sunny'], ['🌙', '夜间', 'night moon'],
+    ['❄️', '冬天 空调', 'snow cold winter'], ['🌈', '彩虹', 'rainbow'], ['🔥', '热门', 'hot fire trending'],
+    ['⭐', '收藏', 'star favorite'], ['❤️', '喜欢', 'love heart like'], ['🎉', '庆祝', 'party celebrate'],
+    ['🎁', '礼物', 'gift present'], ['🛒', '购物', 'shopping cart shop store'], ['🛍️', '商店', 'shop bags store'],
+    ['🍳', '做饭 菜谱', 'cooking recipe kitchen'], ['☕', '咖啡', 'coffee cafe tea'], ['🍜', '美食', 'food noodles'],
+    ['🍕', '外卖', 'pizza takeaway food'], ['💊', '健康 药', 'health medicine pill'], ['🩺', '健康检查', 'health check doctor'],
+    ['💪', '健身', 'fitness gym workout'], ['🏃', '跑步 运动', 'run sport exercise'], ['⚽', '足球', 'soccer football'],
+    ['🏀', '篮球', 'basketball'], ['🏆', '奖杯 成就', 'trophy award achievement'], ['✈️', '旅行 航班', 'travel flight airplane'],
+    ['🚗', '汽车', 'car drive'], ['🚲', '骑行', 'bike bicycle'], ['🚆', '火车', 'train rail'],
+    ['🗺️', '地图', 'map world'], ['🧭', '导航', 'navigation compass'], ['📍', '位置', 'location place pin'],
+    ['⛺', '露营', 'camping tent'], ['🏔️', '山 户外', 'mountain outdoor'], ['🏖️', '度假', 'beach holiday vacation'],
+    ['🌱', '植物', 'plant seedling garden'], ['🌳', '树', 'tree nature'], ['🌸', '花', 'flower blossom'],
+    ['🐱', '猫', 'cat pet'], ['🐶', '狗', 'dog pet'], ['🐾', '宠物', 'pet paw'], ['🐧', 'Linux 企鹅', 'linux penguin'],
+    ['🦊', '狐狸', 'fox firefox'], ['🐼', '熊猫', 'panda'], ['🦄', '独角兽', 'unicorn'],
+  ],
+};

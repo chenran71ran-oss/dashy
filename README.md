@@ -195,7 +195,7 @@ node scripts/theme-audit/audit.mjs --fixed       # 62 个主题的对比度审�
 ## 🙏 致谢
 
 - [Dashy](https://github.com/Lissy93/dashy)：本项目的基础。导航、主题、小组件和配置体系均来自 Alicia Sykes 与上游贡献者，原版介绍保留在 [README_UPSTREAM.md](README_UPSTREAM.md)。
-- 图标资源：[Simple Icons](https://simpleicons.org/)、[Lobe Icons](https://github.com/lobehub/lobe-icons)、[Lucide](https://lucide.dev/)、[Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji)、[Icons8 Flat Color](https://github.com/icons8/flat-color-icons)、[QX-icons](https://github.com/chenran71ran-oss/QX-icons)。
+- 图标资源：[Simple Icons](https://simpleicons.org/)、[Lobe Icons](https://github.com/lobehub/lobe-icons)、[OpenMoji](https://openmoji.org/)（CC BY-SA 4.0）、[Lucide](https://lucide.dev/)（仅加载失败占位）、[QX-icons](https://github.com/chenran71ran-oss/QX-icons)。
 
 ## 📄 许可证
 
