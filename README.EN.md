@@ -200,7 +200,7 @@ Issues and pull requests are welcome. Work on a separate branch and run the chec
 ## 🙏 Acknowledgements
 
 - [Dashy](https://github.com/Lissy93/dashy) is the foundation of this project. Navigation, themes, widgets and the configuration system come from Alicia Sykes and the upstream contributors; the original introduction is kept in [README_UPSTREAM.md](README_UPSTREAM.md).
-- Icon sources: [Simple Icons](https://simpleicons.org/), [Lobe Icons](https://github.com/lobehub/lobe-icons), [Lucide](https://lucide.dev/), [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), [Icons8 Flat Color](https://github.com/icons8/flat-color-icons) and [QX-icons](https://github.com/chenran71ran-oss/QX-icons).
+- Icon sources: [Simple Icons](https://simpleicons.org/), [Lobe Icons](https://github.com/lobehub/lobe-icons), [OpenMoji](https://openmoji.org/) (CC BY-SA 4.0), [Lucide](https://lucide.dev/) (load-failure stand-ins only) and [QX-icons](https://github.com/chenran71ran-oss/QX-icons).
 
 ## 📄 License
 

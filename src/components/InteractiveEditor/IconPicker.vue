@@ -13,14 +13,14 @@
       <p v-if="discoveryNote" class="picker-hint" role="status" :data-icon-reason="discoveryReason">{{ discoveryNote }}</p>
     </div>
     <div v-if="open" class="icon-library">
-      <input v-model="query" aria-label="搜索图标" placeholder="搜索名称，如 GitHub、cloud、媒体、工具" />
+      <input v-model="query" aria-label="搜索图标" placeholder="搜索名称，如 服务器、音乐、GitHub、cloud" />
       <nav class="icon-categories" aria-label="图标分类"><button v-for="category in categories" :key="category.id" type="button" :aria-pressed="category.id === activeCategory" @click="activeCategory = category.id">{{ category.label }}</button></nav>
-      <p class="picker-hint">{{ matches.length }} 个结果 · {{ colorCount }} 个彩色图标 + {{ builtinCount - colorCount }} 个线条图标 + {{ brandCount }} 个品牌图标。可搜索中文分类、名称或英文关键词。</p>
+      <p class="picker-hint">{{ matches.length }} 个图标 · 统一的彩色 OpenMoji 风格，可搜索中文或英文；搜索品牌名时还会列出更多品牌标志。</p>
       <div class="icon-grid">
-        <button v-for="entry in matches.slice(0, visibleCount)" :key="entry.value" type="button" @click="choose(entry.value)" :title="entry.title + (entry.slug ? ' / ' + entry.slug : '')" :aria-label="entry.title">
+        <button v-for="entry in matches.slice(0, visibleCount)" :key="entry.value" type="button" @click="choose(entry.value)" :title="entry.title" :aria-label="entry.title">
           <Icon v-if="entry.src" :icon="entry.value" size="small" />
           <svg v-else-if="entry.path" viewBox="0 0 24 24" aria-hidden="true"><path :d="entry.path" :fill="entry.hex ? '#' + entry.hex : 'currentColor'" /></svg>
-          <span v-else class="emoji">{{ entry.value }}</span><span class="icon-name">{{ entry.title }}</span>
+          <span class="icon-name">{{ entry.label || entry.title }}</span>
         </button>
       </div>
       <p v-if="loading" role="status">正在加载图标库…</p>
@@ -32,39 +32,35 @@
 </template>
 <script>
 import { portalIcons, websiteIcon } from '@/utils/PortalIcons';
-import { builtinIconPath } from '@/utils/BuiltinIconPaths';
 // The searchable catalog is large; it is fetched when the library is first opened.
-const isColoredIcon = entry => ['Fluent Emoji', 'Icons8 Flat Color'].includes(entry.pack);
 let catalog;
 const loadCatalog = () => (catalog ||= import('@/utils/BuiltinIcons').catch((error) => { catalog = null; throw error; }));
 import { discoverSiteIcon, verifySiteIcon } from '@/utils/SiteIcons';
 import Icon from '@/components/LinkItems/ItemIcon.vue';
-// New manual choices must not be interpreted as the legacy emoji placeholders
-// that older Home Lab configs migrate to brand icons.
-const manualCommonIcons = { '🔗': 'lucide-link', '🌐': 'lucide-globe', '☁️': 'lucide-cloud', '🖥️': 'lucide-monitor' };
-const common = [ ['🔗','链接 link'], ['🌐','网站 网络 web network'], ['🎬','媒体 电影 media movie Emby'], ['📊','监控 monitoring'], ['☁️','云 VPS cloud'], ['🖥️','服务器 server'], ['🛠️','工具 tools'], ['📚','阅读 reading'], ['💻','开发 code'], ['🎵','音乐 music'], ['🛡️','安全 security'], ['🚀','启动 rocket'] ].map(([emoji,title]) => { const value = manualCommonIcons[emoji] || emoji; return { value, title, src: builtinIconPath(value) }; });
+// Brand logos beyond the bundled catalog (simple-icons) are only offered for a search.
+// Built once and frozen: thousands of entries shared by every picker, never made reactive.
 let library;
+const loadLibrary = () => (library ||= import('simple-icons').then(icons => Object.freeze(Object.values(icons).filter(e => e && e.slug && e.path).map(e => Object.freeze({ slug: e.slug, title: e.title, path: e.path, hex: e.hex, value: 'si-' + e.slug, category: 'brand', tags: '品牌' })))).catch((error) => { library = null; throw error; }));
 export default {
   components: { Icon }, props: { modelValue: { type: String, default: '' }, label: { type: String, default: '图标' }, url: { type: String, default: '' }, siteTitle: { type: String, default: '' }, allowAuto: Boolean }, emits: ['update:modelValue'],
-  data: () => ({ open: false, query: '', activeCategory: 'all', categories: [], builtinIcons: [], visibleCount: 48, entries: [], loading: false, loadError: false, fetching: false, discoveryNote: '', discoveryReason: '', discoveryRequest: 0 }),
-  watch: { url() { this.discoveryRequest += 1; this.fetching=false; this.discoveryNote=''; }, query() { this.visibleCount = 48; }, activeCategory() { this.visibleCount = 48; } },
+  data: () => ({ open: false, query: '', activeCategory: 'common', categories: [], builtinIcons: [], visibleCount: 48, entries: [], loading: false, loadError: false, fetching: false, discoveryNote: '', discoveryReason: '', discoveryRequest: 0 }),
+  watch: { url() { this.discoveryRequest += 1; this.fetching=false; this.discoveryNote=''; }, query(value) { this.visibleCount = 48; if (value.trim()) this.loadBrandLibrary(); }, activeCategory() { this.visibleCount = 48; } },
   beforeUnmount() { this.discoveryRequest += 1; },
   computed: {
     usesAutomaticIcon() { const resolved = websiteIcon({ icon: this.modelValue, url: this.url, title: this.siteTitle }); return this.modelValue === 'auto' || resolved !== this.modelValue; },
-    builtinCount() { return this.builtinIcons.length; },
-    colorCount() { return this.builtinIcons.filter(isColoredIcon).length; },
-    brandCount() { return this.brandEntries.length; },
-    brandEntries() {
-      const brands = portalIcons.map(e => ({...e, value: 'portal-' + e.id, slug: e.id, category: 'brand', tags: '品牌 QX ' + (e.tags || '')}));
-      const covered = new Set([...brands.map(e => e.slug), 'googlegemini']);
-      return [...brands, ...this.entries.filter(e => !covered.has(e.slug)).map(e => ({ ...e, category: 'brand', tags: '品牌' }))];
+    catalog() {
+      const icons = this.builtinIcons.map(e => ({ ...e, label: e.title.split(' / ')[0] }));
+      const brands = portalIcons.map(e => ({ ...e, value: 'portal-' + e.id, slug: e.id, category: 'brand', tags: '品牌 ' + (e.aliases || []).join(' ') }));
+      return [...icons, ...brands];
     },
     matches() {
       const q = this.query.trim().toLowerCase().replace(/^si-/, '');
-      const all = [...this.brandEntries.slice(0, portalIcons.length), ...this.builtinIcons.filter(isColoredIcon), ...common.map(e => ({ ...e, category: 'tools', tags: '常用 工具' })), ...this.builtinIcons.filter(e => !isColoredIcon(e)), ...this.brandEntries.slice(portalIcons.length)];
+      const covered = new Set([...portalIcons.map(e => e.id), 'googlegemini']);
+      const all = q ? [...this.catalog, ...this.entries.filter(e => !covered.has(e.slug))] : this.catalog;
       const seen = new Set();
       const filtered = all.filter(e => {
-        const matchesCategory = this.activeCategory === 'all' || (this.activeCategory === 'color' ? isColoredIcon(e) : e.category === this.activeCategory);
+        // A search looks across every category; browsing shows one category at a time.
+        const matchesCategory = q || this.activeCategory === 'all' || (this.activeCategory === 'common' ? e.common : e.category === this.activeCategory);
         const matches = matchesCategory && (!q || (e.title + ' ' + (e.slug || '') + ' ' + (e.tags || '')).toLowerCase().includes(q));
         if (!matches || seen.has(e.value)) return false;
         seen.add(e.value);
@@ -100,17 +96,15 @@ export default {
     choose(value) { this.$emit('update:modelValue', value); this.open = false; },
     async toggle() {
       this.open = !this.open;
-      if (!this.open || this.entries.length) return;
+      if (!this.open || this.builtinIcons.length) return;
       this.loading = true;
       try { const { builtinIcons, iconCategories } = await loadCatalog(); this.builtinIcons = Object.freeze(builtinIcons); this.categories = iconCategories; }
       catch { this.loadError = true; }
-      try {
-        // Built once and frozen: thousands of entries shared by every picker, never made reactive.
-        library ||= import('simple-icons').then(icons => Object.freeze(Object.values(icons).filter(e => e && e.slug && e.path).map(e => Object.freeze({ slug: e.slug, title: e.title, path: e.path, hex: e.hex, value: 'si-' + e.slug }))));
-        this.entries = await library;
-      }
-      catch { this.loadError = true; library = null; }
       finally { this.loading = false; }
+    },
+    async loadBrandLibrary() {
+      if (this.entries.length) return;
+      try { this.entries = await loadLibrary(); } catch { /* Bundled icons remain available. */ }
     },
   },
 };
@@ -138,5 +132,4 @@ p { font-size: 0.75rem; opacity: 0.85; }
 .icon-categories button[aria-pressed='true'] { background: var(--interactive-editor-color); color: var(--interactive-editor-background); }
 .load-more-icons { width: 100%; margin-top: 0.8rem; }
 svg { width: 24px; height: 24px; }
-.emoji { font-size: 24px; }
 </style>

@@ -34,7 +34,7 @@
 <script>
 import { reactive } from 'vue';
 import { matchPortalIcon, portalIconPath, portalIconStyle, websiteFavicon, websiteIcon } from '@/utils/PortalIcons';
-import { builtinIconPath } from '@/utils/BuiltinIconPaths';
+import { builtinIconPath, isRetiredBuiltinIcon } from '@/utils/BuiltinIconPaths';
 import { discoverSiteIcon, cachedSiteIcon } from '@/utils/SiteIcons';
 import { iconCrossOrigin, iconImageSource } from '@/utils/IconImagePolicy';
 import { canMakeTransparent, makeTransparent, transparentIcon } from '@/utils/IconTransparency';
@@ -76,7 +76,9 @@ export default {
       return this.$store.getters.appConfig;
     },
     effectiveIcon() {
-      return this.url ? websiteIcon({ icon: this.icon, url: this.url, title: this.title }) : this.icon;
+      // An icon from a retired built-in pack with no OpenMoji counterpart: use the site's own icon.
+      const icon = isRetiredBuiltinIcon(this.icon) ? (this.url ? 'auto' : '') : this.icon;
+      return this.url ? websiteIcon({ icon, url: this.url, title: this.title }) : icon;
     },
     resolvedIcon() {
       if (this.effectiveIcon === 'auto') return matchPortalIcon(this.url, this.title)?.src || this.discoveredIcon || cachedSiteIcon(this.url,{page:true}) || websiteFavicon(this.url);
