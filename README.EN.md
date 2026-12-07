@@ -90,7 +90,7 @@ See the [theme readability audit](docs/home-lab/theme-readability.md) (Chinese).
 
 ### ☁️ Cloud and security
 
-- The admin password is checked in the Worker; the session cookie is signed, HttpOnly and SameSite, and lasts 12 hours. Changing the password ends old sessions at once.
+- The admin password is checked in the Worker; the session cookie is signed, HttpOnly and SameSite, and lasts 30 days, renewed (at most once a day) whenever the page is opened, so a browser used within 30 days stays signed in. Changing the password ends old sessions at once.
 - The admin password and widget API keys are kept in Worker Secrets, never in frontend code.
 - Before sign-in only the theme colours are public; bookmarks and pages require signing in.
 - The icon proxy checks targets and redirects, never forwards your cookies, and cannot reach private networks.

@@ -27,7 +27,10 @@ function json(data, status=200, extraHeaders={}) {
   return new Response(JSON.stringify(data), {status,headers:{...BASE_HEADERS,'content-type':'application/json; charset=utf-8',...extraHeaders}});
 }
 function fail(message,status=400) { const e=new Error(message);e.status=status;throw e; }
-const SESSION_SECONDS=12*60*60;
+// Sessions last 30 days and slide: an authenticated page load or config poll
+// reissues the cookie once it is a day old, so a browser in regular use stays signed in.
+const SESSION_SECONDS=30*24*60*60;
+const SESSION_RENEW_SECONDS=24*60*60;
 // One isolate serves many concurrent requests. Share an in-flight icon fetch
 // between them; entries are removed when settled, so the map cannot grow.
 const iconFetches=new Map();
@@ -71,6 +74,11 @@ async function authorize(req,env){
   let valid=false;
   try{valid=await crypto.subtle.verify('HMAC',await sessionKey(env),unbase64url(match[3]),signatureInput(req,match[1]+'.'+match[2]));}catch{}
   if(!valid) fail('登录已过期，请重新输入管理员密码',401);
+  return expires;
+}
+async function renewedSession(req,env,expires){
+  if(expires-Math.floor(Date.now()/1000)>SESSION_SECONDS-SESSION_RENEW_SECONDS) return {};
+  return {'set-cookie':cookie(req,await newSession(req,env),SESSION_SECONDS)};
 }
 function sameOrigin(req,u){
   const origin=req.headers.get('origin');
@@ -202,7 +210,8 @@ export default {
         return json({ ok: true }, 200, { 'set-cookie': cookie(req, '', 0) });
       }
       if (u.pathname === '/api/session' && method === 'GET') {
-        await authorize(req, env); return json({ authenticated: true });
+        const expires = await authorize(req, env);
+        return json({ authenticated: true }, 200, await renewedSession(req, env, expires));
       }
       if (u.pathname === '/api/theme' && method === 'PATCH') {
         sameOrigin(req,u);await authorize(req,env);
@@ -291,9 +300,9 @@ export default {
         return new Response(body,{headers:{...BASE_HEADERS,'cache-control':`private, max-age=${ICON_BROWSER_SECONDS}`,'vary':'Cookie','content-type':mime,'content-security-policy':"default-src 'none'; sandbox",'x-frame-options':'DENY'}});
       }
       if (['/conf.yml', '/api/config'].includes(u.pathname) && method === 'GET') {
-        await authorize(req, env);
+        const expires = await authorize(req, env);
         const config = await readConfig(env);
-        return json(u.pathname === '/conf.yml' ? config : { config });
+        return json(u.pathname === '/conf.yml' ? config : { config }, 200, await renewedSession(req, env, expires));
       }
       if (u.pathname === '/api/icon-discovery' && method === 'POST') {
         sameOrigin(req, u); await authorize(req, env);

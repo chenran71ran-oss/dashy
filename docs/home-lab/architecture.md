@@ -41,7 +41,7 @@ GitHub 保存代码，Workers Builds 构建部署；线上 KV 不自动提交到
 
 ## 数据与权限
 
-`ADMIN_TOKEN` 用于密码认证与会话签名。会话 Cookie 使用 HttpOnly、SameSite，HTTPS 下带 Secure；有效期 12 小时，修改密码使旧签名失效。
+`ADMIN_TOKEN` 用于密码认证与会话签名。会话 Cookie 使用 HttpOnly、SameSite，HTTPS 下带 Secure；有效期 30 天，已登录页面读取配置时若会话已超过 1 天则重新签发（滑动续期），修改密码使旧签名失效。
 
 KV 保存配置、收藏、历史和图标缓存。保存接口使用管理员会话与同源检查；公开抓取不转发总站 Cookie 或授权。代理检查目标与重定向，不提供任意私有网络访问。
 

@@ -25,6 +25,33 @@ const fixture = async () => {
   return { values, env, call, root };
 };
 
+test('sessions last 30 days and slide forward once a day while the page is in use', async () => {
+  const { env, root } = await fixture();
+  const realNow = Date.now;
+  const login = await worker.fetch(new Request(root + '/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: env.ADMIN_TOKEN }) }), env);
+  assert.match(login.headers.get('set-cookie'), /Max-Age=2592000/);
+  const get = (path, cookie) => worker.fetch(new Request(root + path, { headers: { cookie } }), env);
+  let cookie = login.headers.get('set-cookie').split(';')[0];
+  try {
+    const start = realNow();
+    Date.now = () => start + 60 * 60 * 1000;
+    const fresh = await get('/conf.yml', cookie);
+    assert.equal(fresh.status, 200);
+    assert.equal(fresh.headers.get('set-cookie'), null);
+    Date.now = () => start + 29 * 24 * 60 * 60 * 1000;
+    const renewed = await get('/api/config', cookie);
+    assert.equal(renewed.status, 200);
+    assert.match(renewed.headers.get('set-cookie'), /Max-Age=2592000/);
+    const next = renewed.headers.get('set-cookie').split(';')[0];
+    Date.now = () => start + 40 * 24 * 60 * 60 * 1000;
+    assert.equal((await get('/conf.yml', cookie)).status, 401);
+    assert.equal((await get('/conf.yml', next)).status, 200);
+    cookie = next;
+    Date.now = () => start + 60 * 24 * 60 * 60 * 1000;
+    assert.equal((await get('/api/session', cookie)).status, 401);
+  } finally { Date.now = realNow; }
+});
+
 test('original feature preferences survive read and write instead of being forced off', () => {
   const raw = { sections: [], pages: [{ name: 'Lab', path: 'lab.yml' }], appConfig: { statusCheck: true, pingCheckEnabled: true, enableServiceWorker: true, enableErrorReporting: true, enableFontAwesome: true, enableMaterialDesignIcons: true, disableUpdateChecks: false, faviconApi: 'faviconkit', webSearch: { disableWebSearch: false }, preventWriteToDisk: true } };
   const result = validateConfig(raw);
